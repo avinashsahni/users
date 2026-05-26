@@ -29,6 +29,7 @@ function Login() {
         localStorage.setItem("role", data.user.role);
         localStorage.setItem("name", data.user.name);
         localStorage.setItem("email", data.user.email);
+        localStorage.setItem("id", data.user.id);
 
         if (data.user.role === "admin") {
           navigate("/admin");
@@ -107,7 +108,7 @@ const input = {
 };
 
 const button = {
-  width: "100%",
+  width: "107%",
   padding: "10px",
   background: "black",
   color: "white",

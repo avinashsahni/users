@@ -16,7 +16,7 @@ app.use(express.json());
 app.use("/api", require("./routes/userRoutes"));
 
 app.get("/", (req, res) => {
-  res.send("API Running");
+  res.send("API Running...");
 });
 
 const PORT = process.env.PORT || 5000;

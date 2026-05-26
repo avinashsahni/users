@@ -9,6 +9,7 @@ function UserData() {
 
   const updateName = async () => {
     try {
+        const id = localStorage.getItem("id");
       const response = await fetch(
         "http://localhost:5000/api/users/me",
         {
@@ -18,7 +19,7 @@ function UserData() {
             Authorization: token,
           },
           body: JSON.stringify({
-            name, id: localStorage.getItem("id")
+            name
           }),
         }
       );
@@ -94,7 +95,7 @@ const input = {
 };
 
 const button = {
-  width: "100%",
+  width: "106%",
   padding: "10px",
   background: "black",
   color: "white",

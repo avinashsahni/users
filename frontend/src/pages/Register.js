@@ -173,7 +173,7 @@ const errorText = {
 };
 
 const button = {
-  width: "100%",
+  width: "106.5%",
   padding: "10px",
   background: "black",
   color: "white",

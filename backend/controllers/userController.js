@@ -129,26 +129,29 @@ const updateMyProfile = async (req, res) => {
 
 
 // UPDATE USER
-const updateUser = async (req, res) => {
+const updateUser = async () => {
   try {
-
-    const user = await User.findByIdAndUpdate(
-      req.params.id,
-      req.body,
+    const response = await fetch(
+      "http://localhost:5000/api/users/me",
       {
-        new: true
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: token,
+        },
+        body: JSON.stringify({
+          name,
+        }),
       }
-    ).select("-password");
+    );
 
-    res.status(200).json({
-      message: "User updated",
-      user
-    });
+    const data = await response.json();
 
+    alert(data.message);
+
+    localStorage.setItem("name", name);
   } catch (error) {
-    res.status(500).json({
-      message: error.message
-    });
+    console.log(error);
   }
 };
 
