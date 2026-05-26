@@ -4,7 +4,8 @@ const {
   registerUser,
   loginUser,
   getUsers,
-  updateUser
+  updateUser,
+  updateMyProfile,
 } = require("../controllers/userController");
 
 const authMiddleware = require("../middleware/authMiddleware");
@@ -29,8 +30,13 @@ router.get(
 router.put(
   "/users/:id",
   authMiddleware,
-  adminMiddleware,
   updateUser
+);
+
+router.put(
+  "/users/me",
+  authMiddleware,
+  updateMyProfile
 );
 
 module.exports = router;

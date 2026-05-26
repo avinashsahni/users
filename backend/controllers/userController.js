@@ -72,7 +72,13 @@ const loginUser = async (req, res) => {
 
     res.status(200).json({
       message: "Login successful",
-      token
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
     });
 
   } catch (error) {
@@ -94,6 +100,29 @@ const getUsers = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: error.message
+    });
+  }
+};
+
+const updateMyProfile = async (req, res) => {
+  try {
+    const user = await User.findByIdAndUpdate(
+      req.user.id,
+      {
+        name: req.body.name,
+      },
+      {
+        new: true,
+      }
+    );
+
+    res.json({
+      message: "Profile updated",
+      user,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
     });
   }
 };
@@ -127,5 +156,6 @@ module.exports = {
   registerUser,
   loginUser,
   getUsers,
-  updateUser
+  updateUser,
+  updateMyProfile
 };
