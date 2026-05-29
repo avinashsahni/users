@@ -6,6 +6,7 @@ const {
   getUsers,
   updateUser,
   updateMyProfile,
+  uploadProfileImage
 } = require("../controllers/userController");
 
 const authMiddleware = require("../middleware/authMiddleware");
@@ -37,6 +38,13 @@ router.put(
   "/users/me",
   authMiddleware,
   updateMyProfile
+);
+
+router.post(
+  "/users/upload",
+  authMiddleware,
+  upload.single("file"),
+  uploadProfileImage
 );
 
 module.exports = router;

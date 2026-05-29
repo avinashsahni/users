@@ -155,10 +155,62 @@ const updateUser = async () => {
   }
 };
 
+const uploadProfileImage = async (req, res) => {
+
+  try {
+
+    // multer adds uploaded file here
+    if (!req.file) {
+
+      return res.status(400).json({
+        success: false,
+        message: "No file uploaded",
+      });
+    }
+
+    // file path
+    const imagePath = `/uploads/${req.file.filename}`;
+
+    // update user
+    const updatedUser = await User.findByIdAndUpdate(
+      req.user.id,
+      {
+        profileImage: imagePath,
+      },
+      {
+        new: true,
+      }
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Profile image uploaded successfully",
+
+      file: {
+        originalName: req.file.originalname,
+        fileName: req.file.filename,
+        path: imagePath,
+        size: req.file.size,
+        mimeType: req.file.mimetype,
+      },
+
+      user: updatedUser,
+    });
+
+  } catch (error) {
+
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
   getUsers,
   updateUser,
-  updateMyProfile
+  updateMyProfile,
+  uploadProfileImage,
 };
