@@ -129,29 +129,50 @@ const updateMyProfile = async (req, res) => {
 
 
 // UPDATE USER
-const updateUser = async () => {
+// const updateUser = async (req, res) => {
+//   try {
+//     const user = await User.findByIdAndUpdate(
+//       req.user.id,
+//       {
+//         name: req.body.name,
+//       },
+//       {
+//         new: true, // returns updated document
+//         runValidators: true,
+//       }
+//     );
+
+//     if (!user) {
+//       return res.status(404).json({ message: "User not found" });
+//     }
+
+//     res.json({
+//       message: "Profile updated",
+//       user,
+//     });
+//   } catch (error) {
+//     res.status(500).json({
+//       message: error.message,
+//     });
+//   }
+// };
+
+// UPDATE USER
+const updateUser = async (req, res) => {
   try {
-    const response = await fetch(
-      "http://localhost:5000/api/users/me",
-      {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: token,
-        },
-        body: JSON.stringify({
-          name,
-        }),
-      }
+    const user = await User.findByIdAndUpdate(
+      req.params.id, // ✅ use ID from URL, not logged-in user
+      { name: req.body.name },
+      { new: true, runValidators: true }
     );
 
-    const data = await response.json();
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
 
-    alert(data.message);
-
-    localStorage.setItem("name", name);
+    res.json({ message: "Profile updated", user });
   } catch (error) {
-    console.log(error);
+    res.status(500).json({ message: error.message });
   }
 };
 
