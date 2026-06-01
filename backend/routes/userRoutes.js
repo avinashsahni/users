@@ -43,7 +43,6 @@ router.put(
 router.post(
   "/users/upload",
   authMiddleware,
-  upload.single("file"),
   uploadProfileImage
 );
 
